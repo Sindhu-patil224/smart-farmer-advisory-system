@@ -1,0 +1,204 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌙 BACKGROUND */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* 🔥 HEADER */
+.header {
+    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* 📊 DASHBOARD */
+.dashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* 💡 CARD (LIGHT GREEN DEFAULT) */
+.card {
+    background: #f1f8f4;   /* 🌿 light green */
+    color: #000;
+    padding: 22px;
+    border-radius: 16px;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* 🌿 CARD HOVER */
+.card:hover {
+    background: #e0f2e9;   /* slightly darker green */
+    transform: translateY(-6px);
+
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+/* LAST CARD FULL WIDTH */
+.card:last-child {
+    grid-column: span 2;
+}
+
+/* HEADINGS */
+h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+
+    background: linear-gradient(90deg, #2e7d32, #66bb6a);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* 🌿 BUTTON HOVER */
+button:hover {
+    background: #388e3c;
+    transform: scale(1.03);
+}
+
+/* 🎤 VOICE BUTTON */
+.voice-btn {
+    background: linear-gradient(90deg, #0288d1, #4fc3f7);
+}
+
+/* 📷 DETECT BUTTON (BIGGER) */
+.detect-btn {
+    background: linear-gradient(90deg, #6a1b9a, #ab47bc);
+    padding: 16px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* BUTTON GROUP */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-group button {
+    flex: 1;
+}
+
+/* 📘 STEPS */
+.steps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.steps-list li {
+    background: #f1f8f4;
+    color: black;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+/* 🌿 STEPS HOVER */
+.steps-list li:hover {
+    background: #e0f2e9;
+    transform: translateX(6px);
+}
+
+/* 📋 GENERAL LIST */
+ul {
+    list-style: none;
+}
+
+/* 🔻 OFFLINE */
+.offline-banner {
+    background: #ffcc00;
+    color: black;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* 🔙 BACK */
+.back-btn {
+    text-align: center;
+    margin: 30px;
+}
+
+.back-btn a {
+    color: #4caf50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-btn a:hover {
+    text-decoration: underline;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .card:last-child {
+        grid-column: span 1;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farmer Advisory</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    🌱 Smart Farmer Advisory
+
+    <div>
+        <a href="/home">🏠 Home</a>
+        <a href="/history">📘 History</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<div class="dashboard">
+
+    <!-- HOW TO USE -->
+    <div class="card">
+        <h2>📘 How to Use</h2>
+        <ol class="steps-list">
+            <li>Select language</li>
+            <li>Enter crop details</li>
+            <li>Choose problem type</li>
+            <li>Select season</li>
+            <li>Enter location</li>
+            <li>Ask your question</li>
+            <li>Click Get Advisory</li>
+            <li>Optional: Upload image</li>
+        </ol>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+        <h2>🧑‍🌾 Ask Question</h2>
+
+        <form method="POST">
+
+            <!-- LANGUAGES -->
+            <label>🌍 Language</label>
+            <select name="language">
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="hi">Hindi</option>
+                <option value="mr">Marathi</option>
+                <option value="te">Telugu</option>
+                <option value="ta">Tamil</option>
+                <option value="ml">Malayalam</option>
+                <option value="gu">Gujarati</option>
+                <option value="pa">Punjabi</option>
+                <option value="bn">Bengali</option>
+                <option value="or">Odia</option>
+                <option value="ur">Urdu</option>
+            </select>
+
+            <!-- CROPS -->
+            <label>🌾 Crop</label>
+            <select name="crop" id="cropSelect" onchange="toggleOtherCrop()">
+                <option>Rice</option>
+                <option>Wheat</option>
+                <option>Maize</option>
+                <option>Cotton</option>
+                <option>Sugarcane</option>
+                <option>Tomato</option>
+                <option>Potato</option>
+                <option>Onion</option>
+                <option>Groundnut</option>
+                <option>Sunflower</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" id="otherCropInput" name="other_crop"
+                   placeholder="Enter crop name" style="display:none;">
+
+            <!-- PROBLEM -->
+            <label>⚠ Problem Type</label>
+            <select name="category">
+                <option>Pest</option>
+                <option>Disease</option>
+                <option>Soil</option>
+                <option>Weather</option>
+                <option>Fertilizer</option>
+                <option>Irrigation</option>
+                <option>Weeds</option>
+                <option>Growth Issue</option>
+            </select>
+
+            <!-- SEASON -->
+            <label>🌤 Season</label>
+            <select name="season">
+                <option>Kharif</option>
+                <option>Rabi</option>
+                <option>Summer</option>
+                <option>Winter</option>
+            </select>
+
+            <!-- LOCATION -->
+            <label>📍 Location</label>
+            <input type="text" name="location" placeholder="District / Village">
+
+            <!-- QUESTION -->
+            <label>❓ Your Question</label>
+            <textarea name="query" id="queryBox"
+                      placeholder="Example: Leaves turning yellow"></textarea>
+
+            <!-- BUTTONS -->
+            <div class="btn-group">
+                <button type="button" class="voice-btn" onclick="startVoice()">🎤 Speak</button>
+                <button type="submit">🚀 Get Advisory</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- IMAGE DETECTION -->
+    <div class="card">
+        <h2>📷 Crop Disease Detection</h2>
+
+        <input type="file" id="imageInput" accept="image/*">
+
+        <button type="button" class="detect-btn" onclick="uploadImage()">🔍 Detect</button>
+
+        <!-- IMAGE PREVIEW -->
+        <img id="previewImg"
+             style="display:none; max-width:250px; margin-top:10px; border-radius:10px;">
+
+        <!-- RESULT -->
+        <p id="imageResult"></p>
+    </div>
+
+</div>
+
+<script>
+
+/* TOGGLE OTHER CROP */
+function toggleOtherCrop() {
+    const crop = document.getElementById("cropSelect").value;
+    document.getElementById("otherCropInput").style.display =
+        crop === "Other" ? "block" : "none";
+}
+
+/* VOICE INPUT */
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice not supported in this browser");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        document.getElementById("queryBox").value =
+            event.results[0][0].transcript;
+    };
+}
+
+/* IMAGE DETECTION */
+async function uploadImage() {
+    const fileInput = document.getElementById("imageInput");
+
+    if (!fileInput.files.length) {
+        alert("Select image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", fileInput.files[0]);
+
+    try {
+        const res = await fetch("/detect_disease", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+
+        // SHOW IMAGE
+        const img = document.getElementById("previewImg");
+        img.src = data.image_path;
+        img.style.display = "block";
+
+        // SHOW RESULT
+        document.getElementById("imageResult").innerText =
+            "Prediction: " + data.prediction;
+
+    } catch {
+        document.getElementById("imageResult").innerText =
+            "Error detecting image";
+    }
+}
+
+</script>
+
+</body>
+</html>

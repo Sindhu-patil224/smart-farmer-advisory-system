@@ -1,0 +1,16 @@
+<div class="card">
+    <h2>🎥 How to Use This Website</h2>
+
+    <video controls width="100%">
+        <source src="{{ url_for('static', filename='demo.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <p>
+        Step 1: Login <br>
+        Step 2: Select crop & language <br>
+        Step 3: Ask question or upload image <br>
+        Step 4: View AI advisory <br>
+        Step 5: Check history or logout
+    </p>
+</div>

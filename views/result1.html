@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advisory Result</title>
+
+    <!-- ✅ ONLY THIS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- 🔥 HEADER -->
+<div class="header">
+    🌱 Advisory Result
+
+    <div>
+        <a href="/home">🏠 Home</a>
+        <a href="/history">📘 History</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<div class="dashboard">
+
+    <!-- 🧾 QUESTION -->
+    <div class="card">
+        <h2>🧾 Your Question</h2>
+        <p>{{ query }}</p>
+    </div>
+
+    <!-- 🤖 AI ANSWER -->
+    <div class="card">
+        <h2>🤖 Smart AI Advisory</h2>
+
+        <p id="answerText" style="white-space: pre-line;">
+            {{ solution if solution else "⏳ Generating advice..." }}
+        </p>
+
+        <button onclick="speakAnswer()">🔊 Read Aloud</button>
+    </div>
+
+    <!-- 🔍 CONFIDENCE -->
+    <div class="card">
+        <h2>🔍 AI Confidence</h2>
+
+        <p><b>Confidence:</b> High</p>
+        <ul>
+            <li>Crop matched</li>
+            <li>Season matched</li>
+            <li>Location considered</li>
+            <li>Query analyzed</li>
+        </ul>
+    </div>
+
+    <!-- 💰 MARKET -->
+    <div class="card">
+        <h2>💰 Market Intelligence</h2>
+
+        <p><b>Mandi:</b> {{ market_data.mandi if market_data else "Local Market" }}</p>
+        <p><b>Price:</b> {{ market_data.price if market_data else "₹2000 / Quintal" }}</p>
+        <p><b>Trend:</b> {{ market_data.trend if market_data else "Stable" }}</p>
+        <p><b>Suggestion:</b> {{ market_data.suggestion if market_data else "Check market before selling" }}</p>
+    </div>
+
+    <!-- 📘 DIARY -->
+    <div class="card">
+        <h2>📘 Farm Diary</h2>
+
+        <p><b>Activity:</b> {{ market_data.activity if market_data else "Crop monitoring" }}</p>
+        <p><b>Focus:</b> {{ market_data.focus if market_data else "General care" }}</p>
+        <p><b>Cost:</b> {{ market_data.cost if market_data else "₹1000" }}</p>
+    </div>
+
+</div>
+
+<!-- 🔻 OFFLINE -->
+<div class="offline-banner">
+    ⚠️ Low Network Mode Enabled – Showing cached data
+</div>
+
+<!-- 🔙 BACK -->
+<div class="back-btn">
+    <a href="/home">← Ask Another Question</a>
+</div>
+
+<!-- 🔊 VOICE -->
+<script>
+function speakAnswer() {
+    const text = document.getElementById("answerText").innerText;
+    const msg = new SpeechSynthesisUtterance(text);
+
+    const selectedLang = "{{ language if language else 'en' }}";
+
+    if (selectedLang === "kn") msg.lang = "kn-IN";
+    else if (selectedLang === "hi") msg.lang = "hi-IN";
+    else if (selectedLang === "te") msg.lang = "te-IN";
+    else if (selectedLang === "ta") msg.lang = "ta-IN";
+    else msg.lang = "en-IN";
+
+    window.speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>

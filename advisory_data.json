@@ -1,0 +1,21 @@
+{
+  "tomato leaf disease": {
+    "en": "Tomato leaf disease is commonly caused by fungal or bacterial infections. Remove infected leaves immediately to prevent spreading. Spray neem oil or recommended fungicide once a week. Maintain proper spacing between plants.",
+    "kn": "ಟೊಮೇಟೊ ಎಲೆ ರೋಗಗಳು ಶಿಲೀಂಧ್ರ ಅಥವಾ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕಿನಿಂದ ಉಂಟಾಗುತ್ತವೆ. ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದುಹಾಕಿ. ನೀಮ್ ಎಣ್ಣೆ ಅಥವಾ ಶಿಫಾರಸು ಮಾಡಿದ ಔಷಧಿಯನ್ನು ವಾರಕ್ಕೆ ಒಂದು ಬಾರಿ ಸಿಂಪಡಿಸಿ. ಗಿಡಗಳ ನಡುವೆ ಸರಿಯಾದ ಅಂತರವನ್ನು ಕಾಯ್ದುಕೊಳ್ಳಿ."
+  },
+
+  "rice pest": {
+    "en": "Rice pests usually attack during early growth stages. Maintain proper water management and avoid stagnant water. Apply approved pesticides only when pest population crosses the threshold level.",
+    "kn": "ಅಕ್ಕಿ ಬೆಳೆಯಲ್ಲಿ ಕೀಟಗಳ ಆಕ್ರಮಣವು ಸಾಮಾನ್ಯವಾಗಿ ಆರಂಭಿಕ ಹಂತದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ. ಸರಿಯಾದ ನೀರಾವರಿ ನಿರ್ವಹಣೆ ಮಾಡಿ ಮತ್ತು ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ. ಕೀಟಗಳ ಪ್ರಮಾಣ ಮಿತಿಯನ್ನು ಮೀರಿದಾಗ ಮಾತ್ರ ಔಷಧಿ ಬಳಸಿ."
+  },
+
+  "wheat fertilizer": {
+    "en": "Wheat requires balanced nutrients for healthy growth. Apply nitrogen fertilizer during early stages. Use phosphorus and potassium based on soil test reports.",
+    "kn": "ಗೋಧಿ ಬೆಳೆಗೆ ಸಮತೋಲನ ಪೋಷಕಾಂಶಗಳು ಅಗತ್ಯವಿರುತ್ತವೆ. ಪ್ರಾರಂಭಿಕ ಹಂತದಲ್ಲಿ ನೈಟ್ರೋಜನ್ ರಸಗೊಬ್ಬರ ಬಳಸಿ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಫಾಸ್ಫರಸ್ ಮತ್ತು ಪೊಟಾಶ್ ಬಳಸಿ."
+  },
+
+  "soil health": {
+    "en": "Healthy soil improves crop yield and quality. Conduct soil testing once a year. Add organic manure and compost to maintain long-term soil fertility.",
+    "kn": "ಆರೋಗ್ಯಕರ ಮಣ್ಣು ಉತ್ತಮ ಬೆಳೆ ಉತ್ಪಾದನೆಗೆ ಸಹಾಯಕವಾಗುತ್ತದೆ. ವರ್ಷಕ್ಕೆ ಒಂದು ಬಾರಿ ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ. ಸಾವಯವ ಗೊಬ್ಬರ ಮತ್ತು ಕಾಂಪೋಸ್ಟ್ ಬಳಸಿ ಮಣ್ಣಿನ ಫಲವತ್ತತೆಯನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ."
+  }
+}

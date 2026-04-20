@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Past Queries</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- 🔥 HEADER -->
+<div class="header">
+    
+    <div>📘 My Past Queries</div>
+
+    <div>
+        <a href="javascript:history.back()">← Back</a>
+        <a href="/home">🏠 Home</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+
+</div>
+
+<!-- 📊 HISTORY LIST -->
+<div class="dashboard">
+
+    {% if rows %}
+        {% for row in rows %}
+        <div class="card">
+
+            <h2>{{ row[3] }} | {{ row[4] }}</h2>
+
+            <p><b>Question:</b></p>
+            <p>{{ row[1] }}</p>
+
+            <p><b>Answer:</b></p>
+            <p style="white-space: pre-line;">{{ row[2] }}</p>
+
+            <small>
+                {{ row[5] }} | {{ row[6] }}
+            </small>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p style="text-align:center;">No history found</p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
