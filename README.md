@@ -65,6 +65,27 @@ Some features that can be added in the future include:
 * Mobile-friendly interface
 
 ---
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login-page.png)
+
+### Home Page
+![Home Page](screenshots/home-page.png)
+
+### Crop Disease Detection
+![Crop Disease Detection](screenshots/crop-disease-detection.png)
+
+### Disease Prediction
+![Disease Prediction](screenshots/disease-prediction.png)
+
+### Smart AI Advisory
+![AI Advisory](screenshots/ai-advisory-result.png)
+
+### Market Intelligence
+![Market Intelligence](screenshots/market-intelligence.png)
+
+---
 
 ## Author
 
