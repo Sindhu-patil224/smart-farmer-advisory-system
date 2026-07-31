@@ -68,7 +68,7 @@ Some features that can be added in the future include:
 ## Screenshots
 
 ### Login Page
-![Login Page](screenshots/login-page.png)
+![Login Page](screenshots/Login-Page.png)
 
 ### Home Page
 ![Home Page](screenshots/home-page.png)
